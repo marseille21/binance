@@ -24,26 +24,14 @@ interface RecentTransactionsProps {
 function RecentTransactions({
   transactions,
 }: RecentTransactionsProps) {
-  // DEMO TRANSACTIONS
   const demoTransactions: Transaction[] = [
-    {
-      id: "wells-fargo-1",
-      type: "Buy",
-      coin: "USD",
-      amount: "$600,000.00",
-      price: "$1.00",
-      total: "$600,000.00",
-      date: "November 15, 2026 • 12:15 PM",
-      status: "Completed",
-      source: "Wells Fargo",
-    },
     {
       id: "bank-chase-1",
       type: "Buy",
       coin: "USD",
-      amount: "$125,000.00",
+      amount: "$3,000.00",
       price: "$1.00",
-      total: "$125,000.00",
+      total: "$3,000.00",
       date: "October 20, 2026 • 10:15 AM",
       status: "Completed",
       source: "Chase Bank",
@@ -52,9 +40,9 @@ function RecentTransactions({
       id: "bank-america-1",
       type: "Buy",
       coin: "USD",
-      amount: "$458,000.00",
+      amount: "$3,000.00",
       price: "$1.00",
-      total: "$458,000.00",
+      total: "$3,000.00",
       date: "October 20, 2026 • 4:10 AM",
       status: "Completed",
       source: "Bank of America",
@@ -78,17 +66,6 @@ function RecentTransactions({
       price: "$109,250.50",
       total: "$267,663.73",
       date: "October 5, 2026 • 10:42 AM",
-      status: "Completed",
-      source: "Binance Spot",
-    },
-    {
-      id: "bnb-1",
-      type: "Sell",
-      coin: "BNB",
-      amount: "185.00 BNB",
-      price: "$875.40",
-      total: "$161,949.00",
-      date: "October 3, 2026 • 9:18 AM",
       status: "Completed",
       source: "Binance Spot",
     },
@@ -118,9 +95,9 @@ function RecentTransactions({
       id: "bank-chase-2",
       type: "Buy",
       coin: "USD",
-      amount: "$300,000.00",
+      amount: "$3,000.00",
       price: "$1.00",
-      total: "$300,000.00",
+      total: "$3,000.00",
       date: "September 25, 2026 • 11:05 AM",
       status: "Completed",
       source: "Chase Bank",
@@ -140,9 +117,9 @@ function RecentTransactions({
       id: "bank-chase-3",
       type: "Buy",
       coin: "USD",
-      amount: "$125,000.00",
+      amount: "$3,000.00",
       price: "$1.00",
-      total: "$125,000.00",
+      total: "$3,000.00",
       date: "September 25, 2026 • 11:05 AM",
       status: "Completed",
       source: "Chase Bank",
@@ -151,33 +128,20 @@ function RecentTransactions({
       id: "bank-america-2",
       type: "Buy",
       coin: "USD",
-      amount: "$75,000.00",
+      amount: "$3,000.00",
       price: "$1.00",
-      total: "$75,000.00",
+      total: "$3,000.00",
       date: "September 23, 2026 • 2:47 AM",
       status: "Completed",
       source: "Bank of America",
     },
-    {
-      id: "sol-3",
-      type: "Sell",
-      coin: "SOL",
-      amount: "310.00 SOL",
-      price: "$215.68",
-      total: "$66,860.80",
-      date: "September 15, 2026 • 9:32 AM",
-      status: "Pending",
-      source: "Binance Spot",
-    },
   ];
 
-  // COMBINE TRANSACTIONS
-  const allTransactions = [
+  const allTransactions: Transaction[] = [
     ...transactions,
     ...demoTransactions,
   ];
 
-  // CRYPTO LOGOS
   const cryptoLogoMap: Record<string, string> = {
     BTC: btcLogo,
     ETH: ethLogo,
@@ -185,7 +149,6 @@ function RecentTransactions({
     BNB: bnbLogo,
   };
 
-  // BANK LOGOS
   const bankLogoMap: Record<string, string> = {
     "Chase Bank": chaseLogo,
     "Bank of America": AmericaLogo,
@@ -194,8 +157,6 @@ function RecentTransactions({
 
   return (
     <section className="w-full border-t border-[#2b3139] bg-[#0b0e11] text-white">
-
-      {/* HEADER */}
       <div className="flex items-center justify-between border-b border-[#2b3139] px-4 py-4 sm:px-5">
         <div>
           <h2 className="text-lg font-semibold">
@@ -216,7 +177,6 @@ function RecentTransactions({
         </button>
       </div>
 
-      {/* TRANSACTION LIST */}
       <div className="divide-y divide-[#2b3139]">
         {allTransactions.map((transaction) => {
           const isBuy = transaction.type === "Buy";
@@ -235,10 +195,7 @@ function RecentTransactions({
               key={transaction.id}
               className="flex items-center justify-between gap-3 px-4 py-4 transition hover:bg-[#181a20] sm:px-5"
             >
-              {/* LEFT SIDE */}
               <div className="flex min-w-0 items-center gap-3">
-
-                {/* LOGO */}
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#2b3139] bg-[#181a20] sm:h-11 sm:w-11">
                   {logo ? (
                     <img
@@ -265,7 +222,6 @@ function RecentTransactions({
                   )}
                 </div>
 
-                {/* TRANSACTION DETAILS */}
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h3 className="truncate text-sm font-medium">
@@ -306,7 +262,6 @@ function RecentTransactions({
                 </div>
               </div>
 
-              {/* RIGHT SIDE */}
               <div className="shrink-0 text-right">
                 <p
                   className={`text-sm font-semibold ${
@@ -323,7 +278,6 @@ function RecentTransactions({
                   {transaction.total}
                 </p>
 
-                {/* STATUS */}
                 <div className="mt-1 flex items-center justify-end gap-1.5">
                   {transaction.status === "Completed" ? (
                     <>
@@ -331,7 +285,6 @@ function RecentTransactions({
                         size={12}
                         className="text-[#0ecb81]"
                       />
-
                       <span className="text-[11px] text-[#0ecb81]">
                         Completed
                       </span>
@@ -342,7 +295,6 @@ function RecentTransactions({
                         size={12}
                         className="text-[#f0b90b]"
                       />
-
                       <span className="text-[11px] text-[#f0b90b]">
                         Pending
                       </span>
