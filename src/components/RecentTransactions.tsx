@@ -26,6 +26,17 @@ function RecentTransactions({
 }: RecentTransactionsProps) {
   const demoTransactions: Transaction[] = [
     {
+      id: "wells-fargo-300000",
+      type: "Buy",
+      coin: "USD",
+      amount: "$300,000.00",
+      price: "$1.00",
+      total: "$300,000.00",
+      date: "December 2, 2026 • 10:30 AM",
+      status: "Completed",
+      source: "Wells Fargo",
+    },
+    {
       id: "bank-chase-1",
       type: "Buy",
       coin: "USD",
@@ -140,7 +151,11 @@ function RecentTransactions({
   const allTransactions: Transaction[] = [
     ...transactions,
     ...demoTransactions,
-  ];
+  ].sort((a, b) => {
+    if (a.id === "wells-fargo-300000") return -1;
+    if (b.id === "wells-fargo-300000") return 1;
+    return 0;
+  });
 
   const cryptoLogoMap: Record<string, string> = {
     BTC: btcLogo,
@@ -162,7 +177,6 @@ function RecentTransactions({
           <h2 className="text-lg font-semibold">
             Recent Transactions
           </h2>
-
           <p className="mt-1 text-xs text-gray-500">
             Your latest trading and wallet activity
           </p>
@@ -200,11 +214,7 @@ function RecentTransactions({
                   {logo ? (
                     <img
                       src={logo}
-                      alt={
-                        isBank
-                          ? `${transaction.source} logo`
-                          : `${transaction.coin} logo`
-                      }
+                      alt={isBank ? `${transaction.source} logo` : `${transaction.coin} logo`}
                       className="h-full w-full rounded-full object-contain p-0.5"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
@@ -213,10 +223,7 @@ function RecentTransactions({
                   ) : (
                     <span className="text-xs font-semibold text-[#f0b90b]">
                       {isBank
-                        ? transaction.source
-                            ?.split(" ")
-                            .map((word) => word[0])
-                            .join("")
+                        ? transaction.source?.split(" ").map((word) => word[0]).join("")
                         : transaction.coin.slice(0, 3)}
                     </span>
                   )}
@@ -225,9 +232,7 @@ function RecentTransactions({
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h3 className="truncate text-sm font-medium">
-                      {isBank
-                        ? transaction.source
-                        : transaction.coin}
+                      {isBank ? transaction.source : transaction.coin}
                     </h3>
 
                     <span className="hidden rounded bg-[#2b3139] px-1.5 py-0.5 text-[10px] text-gray-400 sm:inline">
@@ -237,23 +242,14 @@ function RecentTransactions({
 
                   <div className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
                     {isBuy ? (
-                      <ArrowDownLeft
-                        size={13}
-                        className="text-[#0ecb81]"
-                      />
+                      <ArrowDownLeft size={13} className="text-[#0ecb81]" />
                     ) : (
-                      <ArrowUpRight
-                        size={13}
-                        className="text-[#f6465d]"
-                      />
+                      <ArrowUpRight size={13} className="text-[#f6465d]" />
                     )}
 
                     <span>{transaction.type}</span>
                     <span>•</span>
-
-                    <span className="truncate">
-                      {transaction.date}
-                    </span>
+                    <span className="truncate">{transaction.date}</span>
                   </div>
 
                   <p className="mt-1 truncate text-[11px] text-[#5e6673]">
@@ -265,9 +261,7 @@ function RecentTransactions({
               <div className="shrink-0 text-right">
                 <p
                   className={`text-sm font-semibold ${
-                    isBuy
-                      ? "text-[#0ecb81]"
-                      : "text-[#f6465d]"
+                    isBuy ? "text-[#0ecb81]" : "text-[#f6465d]"
                   }`}
                 >
                   {isBuy ? "+" : "-"}
@@ -281,28 +275,16 @@ function RecentTransactions({
                 <div className="mt-1 flex items-center justify-end gap-1.5">
                   {transaction.status === "Completed" ? (
                     <>
-                      <CheckCircle2
-                        size={12}
-                        className="text-[#0ecb81]"
-                      />
-                      <span className="text-[11px] text-[#0ecb81]">
-                        Completed
-                      </span>
+                      <CheckCircle2 size={12} className="text-[#0ecb81]" />
+                      <span className="text-[11px] text-[#0ecb81]">Completed</span>
                     </>
                   ) : transaction.status === "Pending" ? (
                     <>
-                      <Clock3
-                        size={12}
-                        className="text-[#f0b90b]"
-                      />
-                      <span className="text-[11px] text-[#f0b90b]">
-                        Pending
-                      </span>
+                      <Clock3 size={12} className="text-[#f0b90b]" />
+                      <span className="text-[11px] text-[#f0b90b]">Pending</span>
                     </>
                   ) : (
-                    <span className="text-[11px] text-[#f6465d]">
-                      Cancelled
-                    </span>
+                    <span className="text-[11px] text-[#f6465d]">Cancelled</span>
                   )}
                 </div>
               </div>

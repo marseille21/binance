@@ -62,7 +62,7 @@ const INITIAL_BALANCES: Balances = {
   ETH: 500000 / PRICES.ETH,
   BNB: 250000 / PRICES.BNB,
   SOL: 0,
-  USDT: 1273000,
+  USDT: 1573000,
 };
 
 const WalletContext =
@@ -118,7 +118,11 @@ export function WalletProvider({
     coin: Coin,
     usdAmount: number
   ): boolean => {
-    if (usdAmount <= 0 || coin === "USDT") {
+    if (
+      !Number.isFinite(usdAmount) ||
+      usdAmount <= 0 ||
+      coin === "USDT"
+    ) {
       return false;
     }
 
