@@ -138,7 +138,7 @@ export default function Navbar() {
 
           
             {notificationsOpen && (
-              <div className="absolute right-0 top-12 w-[280px] overflow-hidden rounded-xl border border-[#2b2f36] bg-[#181a20] shadow-2xl sm:w-80">
+              <div className="absolute right-0 top-12 w-\[280px\] overflow-hidden rounded-xl border border-[#2b2f36] bg-[#181a20] shadow-2xl sm:w-80">
 
                 <div className="flex items-center justify-between border-b border-[#2b2f36] px-4 py-3">
                   <h3 className="font-semibold">
@@ -199,7 +199,7 @@ export default function Navbar() {
 
         
             {profileOpen && (
-              <div className="absolute right-0 top-12 w-[300px] overflow-hidden rounded-xl border border-[#2b2f36] bg-[#181a20] shadow-2xl">
+              <div className="absolute right-0 top-12 w-\[300px\] overflow-hidden rounded-xl border border-[#2b2f36] bg-[#181a20] shadow-2xl">
 
             
                 <div className="border-b border-[#2b2f36] p-4">

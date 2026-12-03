@@ -58,11 +58,11 @@ const PRICES: Record<Coin, number> = {
 };
 
 const INITIAL_BALANCES: Balances = {
-  BTC: 1050000 / PRICES.BTC,
-  ETH: 500000 / PRICES.ETH,
-  BNB: 250000 / PRICES.BNB,
-  SOL: 0,
-  USDT: 1573000,
+  BTC: 60000 / PRICES.BTC,
+  ETH: 60000 / PRICES.ETH,
+  BNB: 6000 / PRICES.BNB,
+  SOL: 60000 / PRICES.SOL,
+  USDT: 200000 / PRICES.USDT,
 };
 
 const WalletContext =
